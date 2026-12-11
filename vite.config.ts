@@ -1,13 +1,11 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const dirname = import.meta.dirname;
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
@@ -21,22 +19,17 @@ export default defineConfig({
     }),
   ],
   build: {
+    // Keep the browser targets of the 1.1 library release.
+    target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
     lib: {
       entry: path.resolve(dirname, 'src/index.ts'),
       name: 'MyDesignSystem',
       formats: ['es'],
       fileName: () => 'index.js',
     },
-    rollupOptions: {
+    rolldownOptions: {
       // Do NOT bundle React — the consumer project provides it
       external: (id) => /^(react|react-dom|react\/jsx-runtime|@emotion\/(react|styled)|@mui\/(material|icons-material|system))(\/|$)/.test(id),
-      output: {
-        globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM',
-        },
-        interop: 'auto',
-      },
     },
     cssCodeSplit: false,
   },
@@ -56,8 +49,7 @@ export default defineConfig({
           instances: [{
             browser: 'chromium'
           }]
-        },
-        setupFiles: ['.storybook/vitest.setup.ts']
+        }
       }
     }]
   }

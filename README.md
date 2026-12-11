@@ -45,8 +45,8 @@ focus, error and disabled states follow the active preset.
 
 Make sure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (20.19+ on Node 20, or 22.12+)
-- npm (comes bundled with Node.js)
+- [Node.js](https://nodejs.org/) 26.15.0 and npm 12.2.3 for development and releases. Run `npm install --global npm@12.2.3` after selecting Node 26.15.0.
+- Applications provide React, React DOM, MUI and Emotion through the package's peer dependencies.
 
 ### Installation
 
@@ -56,7 +56,7 @@ git clone <your-repo-url>
 cd my-design-system
 
 # Install dependencies
-npm install
+npm ci
 ```
 
 ---
@@ -110,7 +110,8 @@ npm run preview
 ## Checks before a package release
 
 ```bash
-npm ci
+npm ci --strict-peer-deps --engine-strict
+npm exec -- tsc --version
 npm run lint
 npm run stylelint
 npm run build
@@ -128,9 +129,12 @@ shared controls in both presets at 375, 768 and 1440 CSS px, including a
 portaled menu or dialog. Check the published version the same way before
 updating a consuming application.
 
-The scoped `glob` override in the development toolchain supplies a patched
-glob matcher for Storybook's React docgen plugin. Recheck both audits and
-the Storybook suite when updating or removing it.
+The build typechecks with TypeScript 7. The development alias
+`@qoderepo/typescript-compiler` installs the official TypeScript package.
+ESLint and the declaration plugin use the TypeScript 6 JavaScript API through
+Microsoft's `@typescript/typescript6` compatibility package. Both aliases are
+development dependencies. The release build explicitly calls the compiler alias
+so another tool's `tsc` executable cannot change the build.
 
 ## 📖 Available Components
 
