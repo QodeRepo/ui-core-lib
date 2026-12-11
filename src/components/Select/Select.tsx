@@ -71,7 +71,9 @@ const MySelect = ({
   const selectId = selectProps?.id ?? generatedId;
   const labelId = `${selectId}-label`;
   const displayProps = selectProps?.SelectDisplayProps;
-  const explicitName = displayProps?.["aria-label"] ?? selectProps?.inputProps?.["aria-label"];
+  const explicitName = displayProps?.["aria-label"]
+    ?? selectProps?.inputProps?.["aria-label"]
+    ?? selectProps?.["aria-label"];
   const hasGeneratedOutsideLabel = labelPlacement === "outside" && !selectProps?.labelId;
   const menu = selectProps?.MenuProps;
   const listSlot = menu?.slotProps?.list;

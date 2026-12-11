@@ -50,16 +50,24 @@ export const Default: Story = {
 };
 
 export const ExplicitAccessibleName: Story = {
-  args: {
-    label: 'Status',
-    value: '',
-    options: defaultOptions,
-    onChange: () => {},
-    selectProps: { inputProps: { 'aria-label': 'Billing status' } },
-  },
+  render: () => (
+    <Box>
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Account status', inputProps: { name: 'status' } }} />
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Ignored', inputProps: { 'aria-label': 'Billing status' } }} />
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ inputProps: { 'aria-label': 'Ignored' }, SelectDisplayProps: { 'aria-label': 'Shipping status' } }} />
+      <span id="custom-status-label">Order status</span>
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Ignored', SelectDisplayProps: { 'aria-labelledby': 'custom-status-label' } }} />
+    </Box>
+  ),
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('combobox', { name: 'Billing status' });
-    await userEvent.click(trigger);
+    for (const name of ['Account status', 'Shipping status', 'Order status']) {
+      await expect(canvas.getByRole('combobox', { name })).toBeVisible();
+    }
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Billing status' }));
     await waitFor(() => expect(screen.getByRole('listbox', { name: 'Status' })).toBeVisible());
     await userEvent.keyboard('{Escape}');
   },
@@ -67,7 +75,10 @@ export const ExplicitAccessibleName: Story = {
 
 export const ExplicitMenuName: Story = {
   args: {
-    ...ExplicitAccessibleName.args,
+    label: 'Status',
+    value: '',
+    options: defaultOptions,
+    onChange: () => {},
     selectProps: {
       MenuProps: { slotProps: { list: () => ({ 'aria-label': 'Billing status options' }) } },
     },
