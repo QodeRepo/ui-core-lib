@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: chill
+  path_instructions:
+    - path: "**"
+      instructions: Apply AGENTS.md to changed code. Check shared tokens, control states, responsive geometry, portal inheritance, keyboard access, public API compatibility and packed CSS exports.
