@@ -26,6 +26,9 @@ action use `<Button variant="contained" color="primary" label="Continue" />`.
 Both Input and Select accept primary and secondary color variants. Form labels,
 focus, error and disabled states follow the active preset. The visible Select label
 names the combobox and its menu for both inside and outside label placement.
+With an outside label, an explicit trigger name such as
+`selectProps={{ inputProps: { "aria-label": "Billing status" } }}` names the
+combobox. The menu retains the visible label.
 
 ## 📦 Tech Stack
 

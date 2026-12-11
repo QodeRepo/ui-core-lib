@@ -70,6 +70,9 @@ const MySelect = ({
   const generatedId = useId();
   const selectId = selectProps?.id ?? generatedId;
   const labelId = `${selectId}-label`;
+  const displayProps = selectProps?.SelectDisplayProps;
+  const explicitName = displayProps?.["aria-label"] ?? selectProps?.inputProps?.["aria-label"];
+  const useExplicitName = labelPlacement === "outside" && explicitName && !selectProps?.labelId;
   const resolvedColorVariant = colorVariant ?? "primary";
   const selectPalette = theme.palette.input[resolvedColorVariant];
 
@@ -147,6 +150,9 @@ const MySelect = ({
             : undefined
         }
         {...selectProps}
+        // Keep the visible label associated with the menu and with click-to-focus.
+        // A custom trigger name takes precedence over the generated label.
+        SelectDisplayProps={useExplicitName ? { "aria-labelledby": undefined, ...displayProps } : displayProps}
       >
         {placeholder && (
           <MenuItem disabled value="">

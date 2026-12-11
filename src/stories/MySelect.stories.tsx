@@ -1,4 +1,4 @@
-import { expect } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import MySelect from '../components/Select/Select';
@@ -46,6 +46,22 @@ export const Default: Story = {
         fullWidth
       />
     );
+  },
+};
+
+export const ExplicitAccessibleName: Story = {
+  args: {
+    label: 'Status',
+    value: '',
+    options: defaultOptions,
+    onChange: () => {},
+    selectProps: { inputProps: { 'aria-label': 'Billing status' } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Billing status' });
+    await userEvent.click(trigger);
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Status' })).toBeVisible());
+    await userEvent.keyboard('{Escape}');
   },
 };
 
