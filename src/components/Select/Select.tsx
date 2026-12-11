@@ -72,7 +72,19 @@ const MySelect = ({
   const labelId = `${selectId}-label`;
   const displayProps = selectProps?.SelectDisplayProps;
   const explicitName = displayProps?.["aria-label"] ?? selectProps?.inputProps?.["aria-label"];
-  const useExplicitName = labelPlacement === "outside" && explicitName && !selectProps?.labelId;
+  const hasGeneratedOutsideLabel = labelPlacement === "outside" && !selectProps?.labelId;
+  const menu = selectProps?.MenuProps;
+  const listSlot = menu?.slotProps?.list;
+  const menuProps: SelectProps["MenuProps"] = hasGeneratedOutsideLabel && listSlot ? {
+    ...menu,
+    slotProps: {
+      ...menu.slotProps,
+      list: (ownerState) => {
+        const listProps = typeof listSlot === "function" ? listSlot(ownerState) : listSlot;
+        return listProps["aria-label"] ? { "aria-labelledby": undefined, ...listProps } : listProps;
+      },
+    },
+  } : menu;
   const resolvedColorVariant = colorVariant ?? "primary";
   const selectPalette = theme.palette.input[resolvedColorVariant];
 
@@ -152,7 +164,8 @@ const MySelect = ({
         {...selectProps}
         // Keep the visible label associated with the menu and with click-to-focus.
         // A custom trigger name takes precedence over the generated label.
-        SelectDisplayProps={useExplicitName ? { "aria-labelledby": undefined, ...displayProps } : displayProps}
+        MenuProps={menuProps}
+        SelectDisplayProps={hasGeneratedOutsideLabel && explicitName ? { "aria-labelledby": undefined, ...displayProps } : displayProps}
       >
         {placeholder && (
           <MenuItem disabled value="">

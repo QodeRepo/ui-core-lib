@@ -65,6 +65,20 @@ export const ExplicitAccessibleName: Story = {
   },
 };
 
+export const ExplicitMenuName: Story = {
+  args: {
+    ...ExplicitAccessibleName.args,
+    selectProps: {
+      MenuProps: { slotProps: { list: () => ({ 'aria-label': 'Billing status options' }) } },
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Status' }));
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Billing status options' })).toBeVisible());
+    await userEvent.keyboard('{Escape}');
+  },
+};
+
 // Pre-selected value
 export const WithPreSelectedValue: Story = {
   render: () => {

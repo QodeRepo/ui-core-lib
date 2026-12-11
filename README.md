@@ -28,7 +28,8 @@ focus, error and disabled states follow the active preset. The visible Select la
 names the combobox and its menu for both inside and outside label placement.
 With an outside label, an explicit trigger name such as
 `selectProps={{ inputProps: { "aria-label": "Billing status" } }}` names the
-combobox. The menu retains the visible label.
+combobox. The menu uses its explicit list label when supplied and otherwise
+retains the visible label.
 
 ## 📦 Tech Stack
 
