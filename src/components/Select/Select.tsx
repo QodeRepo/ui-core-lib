@@ -131,20 +131,12 @@ const MySelect = ({
 
       <Select
         id={selectId}
-        labelId={labelPlacement === "inside" ? labelId : undefined}
+        labelId={labelId}
         value={value}
         label={labelPlacement === "inside" ? label : undefined}
         onChange={handleChange}
         multiple={multiple}
         displayEmpty={!!placeholder}
-        inputProps={
-          labelPlacement === "outside"
-            ? {
-                ...selectProps?.inputProps,
-                "aria-labelledby": labelId,
-              }
-            : selectProps?.inputProps
-        }
         renderValue={
           !value && placeholder
             ? () => (

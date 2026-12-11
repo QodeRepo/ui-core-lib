@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import MySelect from '../components/Select/Select';
@@ -31,6 +32,9 @@ const countryOptions: OptionType[] = [
 
 // Default story
 export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Select Fruit' })).toBeVisible();
+  },
   render: () => {
     const [value, setValue] = useState('');
     return (
