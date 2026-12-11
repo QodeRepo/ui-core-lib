@@ -34,11 +34,11 @@ function StoryThemeWrapper({
 }
 
 const preview: Preview = {
+  initialGlobals: { theme: 'light' },
   globalTypes: {
     theme: {
       name: 'Theme',
       description: 'Global theme mode for stories',
-      defaultValue: 'light',
       toolbar: {
         icon: 'mirror',
         items: [
@@ -52,7 +52,7 @@ const preview: Preview = {
   decorators: [
     (Story, context) =>
       createElement(StoryThemeWrapper, {
-        mode: context.globals.theme as ThemeMode,
+        mode: context.globals.theme === 'dark' ? 'dark' : 'light',
         Story,
       }),
   ],
