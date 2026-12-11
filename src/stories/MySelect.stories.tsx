@@ -1,3 +1,4 @@
+import { expect, screen, waitFor } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import MySelect from '../components/Select/Select';
@@ -31,6 +32,9 @@ const countryOptions: OptionType[] = [
 
 // Default story
 export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Select Fruit' })).toBeVisible();
+  },
   render: () => {
     const [value, setValue] = useState('');
     return (
@@ -42,6 +46,47 @@ export const Default: Story = {
         fullWidth
       />
     );
+  },
+};
+
+export const ExplicitAccessibleName: Story = {
+  render: () => (
+    <Box>
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Account status', inputProps: { name: 'status' } }} />
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Ignored', inputProps: { 'aria-label': 'Billing status' } }} />
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ inputProps: { 'aria-label': 'Ignored' }, SelectDisplayProps: { 'aria-label': 'Shipping status' } }} />
+      <span id="custom-status-label">Order status</span>
+      <MySelect label="Status" options={defaultOptions} value="" onChange={() => {}}
+        selectProps={{ 'aria-label': 'Ignored', SelectDisplayProps: { 'aria-labelledby': 'custom-status-label' } }} />
+    </Box>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    for (const name of ['Account status', 'Shipping status', 'Order status']) {
+      await expect(canvas.getByRole('combobox', { name })).toBeVisible();
+    }
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Billing status' }));
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Status' })).toBeVisible());
+    await userEvent.keyboard('{Escape}');
+  },
+};
+
+export const ExplicitMenuName: Story = {
+  args: {
+    label: 'Status',
+    value: '',
+    options: defaultOptions,
+    onChange: () => {},
+    selectProps: {
+      MenuProps: { slotProps: { list: () => ({ 'aria-label': 'Billing status options' }) } },
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Status' }));
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Billing status options' })).toBeVisible());
+    await userEvent.keyboard('{Escape}');
   },
 };
 

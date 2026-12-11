@@ -24,7 +24,12 @@ control size or density at the call site and keep reusable internal spacing,
 radii, foregrounds, and interaction states in the primitive. For a primary
 action use `<Button variant="contained" color="primary" label="Continue" />`.
 Both Input and Select accept primary and secondary color variants. Form labels,
-focus, error and disabled states follow the active preset.
+focus, error and disabled states follow the active preset. The visible Select label
+names the combobox and its menu for both inside and outside label placement.
+With an outside label, an explicit trigger name such as
+`selectProps={{ inputProps: { "aria-label": "Billing status" } }}` names the
+combobox. The menu uses its explicit list label when supplied and otherwise
+retains the visible label.
 
 ## 📦 Tech Stack
 

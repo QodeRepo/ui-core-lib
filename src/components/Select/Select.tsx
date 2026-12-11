@@ -70,6 +70,23 @@ const MySelect = ({
   const generatedId = useId();
   const selectId = selectProps?.id ?? generatedId;
   const labelId = `${selectId}-label`;
+  const displayProps = selectProps?.SelectDisplayProps;
+  const explicitName = displayProps?.["aria-label"]
+    ?? selectProps?.inputProps?.["aria-label"]
+    ?? selectProps?.["aria-label"];
+  const hasGeneratedOutsideLabel = labelPlacement === "outside" && !selectProps?.labelId;
+  const menu = selectProps?.MenuProps;
+  const listSlot = menu?.slotProps?.list;
+  const menuProps: SelectProps["MenuProps"] = hasGeneratedOutsideLabel && listSlot ? {
+    ...menu,
+    slotProps: {
+      ...menu.slotProps,
+      list: (ownerState) => {
+        const listProps = typeof listSlot === "function" ? listSlot(ownerState) : listSlot;
+        return listProps["aria-label"] ? { "aria-labelledby": undefined, ...listProps } : listProps;
+      },
+    },
+  } : menu;
   const resolvedColorVariant = colorVariant ?? "primary";
   const selectPalette = theme.palette.input[resolvedColorVariant];
 
@@ -131,20 +148,12 @@ const MySelect = ({
 
       <Select
         id={selectId}
-        labelId={labelPlacement === "inside" ? labelId : undefined}
+        labelId={labelId}
         value={value}
         label={labelPlacement === "inside" ? label : undefined}
         onChange={handleChange}
         multiple={multiple}
         displayEmpty={!!placeholder}
-        inputProps={
-          labelPlacement === "outside"
-            ? {
-                ...selectProps?.inputProps,
-                "aria-labelledby": labelId,
-              }
-            : selectProps?.inputProps
-        }
         renderValue={
           !value && placeholder
             ? () => (
@@ -155,6 +164,10 @@ const MySelect = ({
             : undefined
         }
         {...selectProps}
+        // Keep the visible label associated with the menu and with click-to-focus.
+        // A custom trigger name takes precedence over the generated label.
+        MenuProps={menuProps}
+        SelectDisplayProps={hasGeneratedOutsideLabel && explicitName ? { "aria-labelledby": undefined, ...displayProps } : displayProps}
       >
         {placeholder && (
           <MenuItem disabled value="">
