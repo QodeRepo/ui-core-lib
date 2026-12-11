@@ -44,3 +44,5 @@ export const designTokens = {
 } as const;
 
 export type DesignTokens = typeof designTokens;
+
+export { applicationColors, applicationTypography, applicationBorders, applicationShadows } from "./application";

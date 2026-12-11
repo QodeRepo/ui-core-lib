@@ -4,6 +4,28 @@ A reusable component library built with **React**, **TypeScript**, **MUI (Materi
 
 ---
 
+## Application themes
+
+Set `data-qaiss-theme` on the document element and enable
+`<MyThemeProvider defaultMode="dark" applicationTheme>`. Import exactly one
+stylesheet at the app root. The two dark presets are `@qoderepo/my-design-system/modern.css`
+and `@qoderepo/my-design-system/application.css` (Classic).
+
+`src/components/Theme/application.css` owns the shared roles, typography,
+spacing, radii, elevation and responsive layout rules. `modern.css` overrides
+the preset values. Changes propagate through the application tokens, MUI
+provider, CSS consumers and portal content. `FilterBar` arranges labeled
+controls and `TranscriptRow` gives arbitrary speaker names and messages their
+own lines. Apply `qr-page` once at the page shell.
+
+Use the existing 8 px MUI spacing base for page composition, with half steps
+for a 4 px rhythm. Use body, caption, label and heading variants. Select a
+control size or density at the call site and keep reusable internal spacing,
+radii, foregrounds, and interaction states in the primitive. For a primary
+action use `<Button variant="contained" color="primary" label="Continue" />`.
+Both Input and Select accept primary and secondary color variants. Form labels,
+focus, error and disabled states follow the active preset.
+
 ## 📦 Tech Stack
 
 | Tool | Purpose |

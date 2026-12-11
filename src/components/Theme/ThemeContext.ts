@@ -4,6 +4,7 @@ export type ThemeMode = 'light' | 'dark';
 
 export type ThemeContextType = {
   mode: ThemeMode;
+  applicationTheme?: boolean;
   toggleTheme: () => void;
 };
 

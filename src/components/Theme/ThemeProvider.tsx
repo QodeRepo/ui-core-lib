@@ -1,9 +1,10 @@
+import { applicationColors } from "../../tokens/application";
 import { useState, useMemo } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
 import type { ReactNode } from "react";
 import {
-  colorTokens,
+  colorTokens as baseColors,
   spacingTokens,
   typographyTokens,
   shadowTokens,
@@ -23,12 +24,14 @@ export type MyThemeProviderProps = {
   children: ReactNode;
   themeOverrides?: DeepPartial<ColorTokens>;
   defaultMode?: ThemeMode;
+  applicationTheme?: boolean;
 };
 
 const MyThemeProvider = ({
   children,
   themeOverrides,
   defaultMode = "light",
+  applicationTheme = false,
 }: MyThemeProviderProps) => {
   const [mode, setMode] = useState<ThemeMode>(defaultMode);
 
@@ -36,6 +39,7 @@ const MyThemeProvider = ({
     setMode((prev) => (prev === "light" ? "dark" : "light"));
 
   const theme = useMemo(() => {
+    const colorTokens = applicationTheme && mode === "dark" ? applicationColors : baseColors;
     const primaryColors = {
       ...colorTokens.primary,
       ...themeOverrides?.primary,
@@ -56,6 +60,7 @@ const MyThemeProvider = ({
     const infoColors = { ...colorTokens.info, ...themeOverrides?.info };
 
     return createTheme({
+      cssVariables: applicationTheme ? { nativeColor: true } : false,
       palette: {
         mode,
         primary: {
@@ -148,7 +153,7 @@ const MyThemeProvider = ({
               },
       },
       typography: {
-        fontFamily: typographyTokens.fontFamily.primary,
+        fontFamily: applicationTheme ? "var(--qr-font)" : typographyTokens.fontFamily.primary,
         fontSize: typographyTokens.fontSize.base,
         fontWeightLight: typographyTokens.fontWeight.light,
         fontWeightRegular: typographyTokens.fontWeight.regular,
@@ -197,8 +202,17 @@ const MyThemeProvider = ({
         button: typographyTokens.variants.button,
         caption: typographyTokens.variants.caption,
         overline: typographyTokens.variants.overline,
+        ...(applicationTheme && {
+          body1: { fontSize: "var(--qr-type-body)", lineHeight: 1.5 },
+          body2: { fontSize: "var(--qr-type-sm)", lineHeight: 1.5 },
+          subtitle1: { fontSize: "var(--qr-type-body)", fontWeight: 600 },
+          subtitle2: { fontSize: "var(--qr-type-sm)", fontWeight: 600 },
+          h5: { fontSize: "var(--qr-type-heading)", fontWeight: 600 },
+          h6: { fontSize: "1.25rem", fontWeight: 600 },
+          caption: { fontSize: "var(--qr-type-caption)", lineHeight: 1.5 },
+        }),
       },
-      spacing: spacingTokens.baseUnit,
+      spacing: applicationTheme ? (factor: number) => `calc(var(--qr-unit) * ${factor})` : spacingTokens.baseUnit,
       shape: {
         borderRadius: borderTokens.radius.md,
       },
@@ -250,10 +264,13 @@ const MyThemeProvider = ({
       },
       zIndex: zIndexTokens,
       components: {
+        ...(applicationTheme && {
+          MuiInputBase: { styleOverrides: { root: { ".qr-filter-bar &": { minHeight: "var(--qr-control-height)" } } } },
+        }),
         MuiButton: {
           styleOverrides: {
             root: {
-              borderRadius: borderTokens.component.button.radius,
+              borderRadius: applicationTheme ? "var(--qr-radius)" : borderTokens.component.button.radius,
               textTransform: "none",
             },
           },
@@ -261,14 +278,14 @@ const MyThemeProvider = ({
         MuiCard: {
           styleOverrides: {
             root: {
-              borderRadius: borderTokens.component.card.radius,
+              borderRadius: applicationTheme ? "var(--qr-radius)" : borderTokens.component.card.radius,
             },
           },
         },
         MuiDialog: {
           styleOverrides: {
             paper: {
-              borderRadius: borderTokens.component.dialog.radius,
+              borderRadius: applicationTheme ? "var(--qr-radius)" : borderTokens.component.dialog.radius,
             },
           },
         },
@@ -276,17 +293,17 @@ const MyThemeProvider = ({
           styleOverrides: {
             root: {
               "& .MuiOutlinedInput-root": {
-                borderRadius: borderTokens.component.input.radius,
+                borderRadius: applicationTheme ? "var(--qr-radius)" : borderTokens.component.input.radius,
               },
             },
           },
         },
       },
     });
-  }, [mode, themeOverrides]);
+  }, [mode, themeOverrides, applicationTheme]);
 
   return (
-    <ThemeContext.Provider value={{ mode, toggleTheme }}>
+    <ThemeContext.Provider value={{ mode, toggleTheme, applicationTheme: applicationTheme && mode === "dark" }}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         {children}

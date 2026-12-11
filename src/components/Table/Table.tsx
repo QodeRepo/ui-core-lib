@@ -59,6 +59,7 @@ const MyTable = ({
 
   return (
     <TableContainer
+      className="qr-table"
       component={Paper}
       elevation={0}
       sx={[

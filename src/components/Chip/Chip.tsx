@@ -1,9 +1,11 @@
 import MuiChip from "@mui/material/Chip";
 import type { ChipProps } from "@mui/material/Chip";
 import type { ReactNode } from "react";
-import { alpha } from "@mui/material/styles";
+import { alpha } from "../../utils/alpha";
+import { useThemeMode } from "../Theme/ThemeContext";
 import {
-  colorTokens,
+  colorTokens as legacyColors,
+  applicationColors,
   spacingTokens,
   typographyTokens,
   borderTokens,
@@ -26,6 +28,8 @@ const MyChip = ({
   tone = "default",
   ...props
 }: MyChipProps) => {
+  const { applicationTheme } = useThemeMode();
+  const colorTokens = applicationTheme ? applicationColors : legacyColors;
   const isNonDefaultTone = tone !== "default";
   const toneMinHeight = spacingTokens.scale[4];
 

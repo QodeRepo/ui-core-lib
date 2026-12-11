@@ -187,7 +187,7 @@ function SideNavDrawerContent({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: theme.palette.common.white,
+                  color: theme.palette.primary.contrastText,
                   fontSize: 14,
                   fontWeight: 700,
                   flexShrink: 0,

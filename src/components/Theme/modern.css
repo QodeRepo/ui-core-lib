@@ -1,0 +1,16 @@
+@import url("./application.css");
+
+:root[data-qaiss-theme] {
+  --qr-canvas: #10191e;
+  --qr-panel: #162228;
+  --qr-raised: #203138;
+  --qr-input: #1b2b32;
+  --qr-border: #394e56;
+  --qr-text: #eff6f6;
+  --qr-muted: #adc3c7;
+  --qr-accent: #7cddce;
+  --qr-on-accent: #10352f;
+  --qr-radius: 0.75rem;
+  --qr-radius-lg: 1rem;
+  --qr-cell-block: 1rem;
+}

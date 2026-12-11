@@ -2,6 +2,8 @@ import { TextField, InputAdornment, Typography, Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import type { TextFieldProps } from "@mui/material";
 import { useId, type ReactNode } from "react";
+import { useThemeMode } from "../Theme/ThemeContext";
+import { applicationFieldStates } from "../Theme/applicationFieldStates";
 
 export type MyInputProps = {
   label: string;
@@ -65,6 +67,7 @@ const MyInput = ({
   ...props
 }: MyInputProps) => {
   const theme = useTheme();
+  const { applicationTheme } = useThemeMode();
   const generatedId = useId();
   const inputId = props.id ?? generatedId;
   const resolvedColorVariant = colorVariant ?? "primary";
@@ -140,6 +143,7 @@ const MyInput = ({
           color: inputPalette.text,
         },
 
+        ...(applicationTheme && applicationFieldStates),
         ...sx,
       }}
       {...props}
@@ -149,7 +153,7 @@ const MyInput = ({
   if (labelPlacement === "outside") {
     return (
       <Box
-        sx={{ display: "flex", flexDirection: "column", gap: 0.75, width: fullWidth ? "100%" : undefined }}
+        sx={{ display: "flex", flexDirection: "column", gap: applicationTheme ? 0.5 : 0.75, width: fullWidth ? "100%" : undefined }}
       >
         <Typography
           component="label"
