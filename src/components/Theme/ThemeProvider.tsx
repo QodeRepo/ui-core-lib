@@ -58,6 +58,8 @@ const MyThemeProvider = ({
       ...themeOverrides?.warning,
     };
     const infoColors = { ...colorTokens.info, ...themeOverrides?.info };
+    const primaryButtonOverride = themeOverrides?.button?.[mode]?.primary;
+    const primaryButton = { ...colorTokens.button[mode].primary, ...primaryButtonOverride };
 
     return createTheme({
       cssVariables: applicationTheme ? { nativeColor: true } : false,
@@ -136,7 +138,7 @@ const MyThemeProvider = ({
           secondary: { ...colorTokens.input[mode].secondary, ...themeOverrides?.input?.[mode]?.secondary },
         },
         button: {
-          primary: { ...colorTokens.button[mode].primary, ...themeOverrides?.button?.[mode]?.primary },
+          primary: primaryButton,
           secondary: { ...colorTokens.button[mode].secondary, ...themeOverrides?.button?.[mode]?.secondary },
         },
       },
@@ -262,6 +264,20 @@ const MyThemeProvider = ({
             root: {
               borderRadius: applicationTheme ? "var(--qr-radius)" : borderTokens.component.button.radius,
               textTransform: "none",
+              variants: applicationTheme && mode === "dark" ? [{
+                props: { variant: "contained", color: "primary" },
+                style: {
+                  color: primaryButton.text,
+                  backgroundColor: primaryButton.background,
+                  "@media (hover: hover)": {
+                    "&:hover": primaryButtonOverride
+                      ? { backgroundColor: primaryButton.background, textDecoration: "underline" }
+                      : { backgroundColor: "var(--qr-primary-hover)" },
+                  },
+                  "&.Mui-focusVisible": { outline: "2px solid var(--qr-focus)", outlineOffset: 2 },
+                  "&.Mui-disabled": { backgroundColor: "var(--qr-disabled-bg)", color: "var(--qr-disabled-text)" },
+                },
+              }] : [],
             },
           },
         },

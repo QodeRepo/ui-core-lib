@@ -45,6 +45,7 @@
   --qr-disabled-text: var(--qr-muted);
   --qr-disabled-bg: var(--qr-panel);
   --qr-danger-hover: color-mix(in srgb, var(--qr-danger) 90%, white);
+  --qr-primary-hover: color-mix(in srgb, var(--qr-accent) 90%, white);
   --qr-gutter: clamp(1rem, 2.6vw, 2.5rem);
   --qr-unit: 0.5rem;
   --qr-type-sm: 0.875rem;
@@ -102,35 +103,6 @@
   gap: var(--qr-gap);
   margin-bottom: var(--qr-gap);
 }
-
-[data-qaiss-theme] .qr-table {
-  min-width: 0;
-  overflow: auto;
-  border: 1px solid var(--qr-border);
-  border-radius: var(--qr-radius);
-  background: var(--qr-panel);
-}
-
-[data-qaiss-theme] .qr-table :is(th, td) {
-  padding: var(--qr-cell-block) var(--qr-cell-inline);
-  border-color: var(--qr-border);
-  background: transparent;
-  color: var(--qr-text);
-  overflow-wrap: anywhere;
-}
-
-[data-qaiss-theme] .qr-table thead th {
-  background: var(--qr-raised);
-  color: var(--qr-muted);
-  font-size: var(--qr-type-caption);
-  font-weight: 600;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-[data-qaiss-theme] .qr-table tr:focus-visible { outline: 2px solid var(--qr-accent); }
-[data-qaiss-theme] .qr-table table { background: var(--qr-panel); }
-[data-qaiss-theme] .qr-table tbody tr:hover { background: var(--qr-hover); }
 
 .qr-filter-bar:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 
