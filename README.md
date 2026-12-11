@@ -45,7 +45,7 @@ focus, error and disabled states follow the active preset.
 
 Make sure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (v18 or above recommended)
+- [Node.js](https://nodejs.org/) (20.19+ on Node 20, or 22.12+)
 - npm (comes bundled with Node.js)
 
 ### Installation
@@ -107,16 +107,30 @@ npm run preview
 
 ---
 
-## 🧪 Linting
+## Checks before a package release
 
 ```bash
+npm ci
 npm run lint
+npm run stylelint
+npm run build
+npm run build-storybook
+npx playwright install chromium --only-shell
+npx vitest run --project storybook
+npm audit
+npm audit --omit=dev
+npm pack
 ```
 
----
+Install the resulting archive in a clean consumer. Verify that the public
+components typecheck and that each preset CSS import builds. Exercise the
+shared controls in both presets at 375, 768 and 1440 CSS px, including a
+portaled menu or dialog. Check the published version the same way before
+updating a consuming application.
 
-
-
+The scoped `glob` override in the development toolchain supplies a patched
+glob matcher for Storybook's React docgen plugin. Recheck both audits and
+the Storybook suite when updating or removing it.
 
 ## 📖 Available Components
 

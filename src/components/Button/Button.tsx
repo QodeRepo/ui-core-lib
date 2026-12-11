@@ -46,13 +46,15 @@ const MyButton = ({
         backgroundColor: theme.palette.button[color].background,
         color: theme.palette.button[color].text,
       })),
-    Boolean(applicationTheme && variant === 'contained' && (!color || color === 'primary')) && {
-      backgroundColor: 'var(--qr-accent)',
-      color: 'var(--qr-on-accent)',
-      '&:hover': { backgroundColor: 'var(--qr-primary-hover)' },
+    Boolean(applicationTheme && variant === 'contained' && (!color || color === 'primary')) && ((theme: Theme) => ({
+      backgroundColor: theme.palette.button.primary.background,
+      color: theme.palette.button.primary.text,
+      '&:hover': {
+        backgroundColor: `color-mix(in srgb, ${theme.palette.button.primary.background} 90%, white)`,
+      },
       '&.Mui-focusVisible': { outline: '2px solid var(--qr-focus)', outlineOffset: 2 },
       '&.Mui-disabled': { backgroundColor: 'var(--qr-disabled-bg)', color: 'var(--qr-disabled-text)' },
-    },
+    })),
     ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
   ];
 

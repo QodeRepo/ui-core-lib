@@ -44,7 +44,7 @@
   --qr-focus: var(--qr-accent);
   --qr-disabled-text: var(--qr-muted);
   --qr-disabled-bg: var(--qr-panel);
-  --qr-primary-hover: color-mix(in srgb, var(--qr-accent) 90%, white);
+  --qr-danger-hover: color-mix(in srgb, var(--qr-danger) 90%, white);
   --qr-gutter: clamp(1rem, 2.6vw, 2.5rem);
   --qr-unit: 0.5rem;
   --qr-type-sm: 0.875rem;

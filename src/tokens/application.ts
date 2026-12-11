@@ -56,7 +56,13 @@ export const applicationColors = {
   button: { ...colorTokens.button, dark: { primary: { background: accent, text: onAccent }, secondary: { background: raised, text } } },
   success: { ...colorTokens.success, main: "var(--qr-good)", light: "var(--qr-good)" },
   warning: { ...colorTokens.warning, main: "var(--qr-warn)", light: "var(--qr-warn)" },
-  error: { ...colorTokens.error, main: "var(--qr-danger)", light: "var(--qr-danger)" },
+  error: {
+    ...colorTokens.error,
+    main: "var(--qr-danger)",
+    light: "var(--qr-danger)",
+    dark: "var(--qr-danger-hover)",
+    contrastText: "var(--qr-on-status)",
+  },
   info: { ...colorTokens.info, main: "var(--qr-info)", light: "var(--qr-info)" },
   header: { apiTargets: panel, apiTargetsSubtitle: muted },
 };

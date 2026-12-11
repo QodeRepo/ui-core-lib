@@ -17,7 +17,7 @@ import type { ColorTokens } from "../../tokens/colors";
 import { ThemeContext, type ThemeMode } from "./ThemeContext";
 
 export type DeepPartial<T> = {
-  [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];
+  [P in keyof T]?: T[P] extends string ? string : T[P] extends object ? DeepPartial<T[P]> : T[P];
 };
 
 export type MyThemeProviderProps = {
@@ -131,26 +131,14 @@ const MyThemeProvider = ({
                 ...colorTokens.tabs?.dark,
                 ...themeOverrides?.tabs?.dark,
               },
-        input:
-          mode === "light"
-            ? {
-                ...colorTokens.input.light,
-                ...themeOverrides?.input?.light,
-              }
-            : {
-                ...colorTokens.input.dark,
-                ...themeOverrides?.input?.dark,
-              },
-        button:
-          mode === "light"
-            ? {
-                ...colorTokens.button.light,
-                ...themeOverrides?.button?.light,
-              }
-            : {
-                ...colorTokens.button.dark,
-                ...themeOverrides?.button?.dark,
-              },
+        input: {
+          primary: { ...colorTokens.input[mode].primary, ...themeOverrides?.input?.[mode]?.primary },
+          secondary: { ...colorTokens.input[mode].secondary, ...themeOverrides?.input?.[mode]?.secondary },
+        },
+        button: {
+          primary: { ...colorTokens.button[mode].primary, ...themeOverrides?.button?.[mode]?.primary },
+          secondary: { ...colorTokens.button[mode].secondary, ...themeOverrides?.button?.[mode]?.secondary },
+        },
       },
       typography: {
         fontFamily: applicationTheme ? "var(--qr-font)" : typographyTokens.fontFamily.primary,
@@ -212,7 +200,9 @@ const MyThemeProvider = ({
           caption: { fontSize: "var(--qr-type-caption)", lineHeight: 1.5 },
         }),
       },
-      spacing: applicationTheme ? (factor: number) => `calc(var(--qr-unit) * ${factor})` : spacingTokens.baseUnit,
+      spacing: applicationTheme
+        ? (factor: number | string) => typeof factor === "string" ? factor : `calc(var(--qr-unit) * ${factor})`
+        : spacingTokens.baseUnit,
       shape: {
         borderRadius: borderTokens.radius.md,
       },

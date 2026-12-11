@@ -17,6 +17,7 @@ import type {
   SxProps,
   Theme,
 } from "@mui/material";
+import { useThemeMode } from "../Theme/ThemeContext";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -88,6 +89,7 @@ function SideNavDrawerContent({
   setResponsiveOpen,
   setActive,
 }: SideNavDrawerContentProps) {
+  const { applicationTheme } = useThemeMode();
   const renderItems = () =>
     items.map((item) => {
       const selected = selectedLabel === item.label;
@@ -187,7 +189,7 @@ function SideNavDrawerContent({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: theme.palette.primary.contrastText,
+                  color: applicationTheme ? theme.palette.primary.contrastText : theme.palette.common.white,
                   fontSize: 14,
                   fontWeight: 700,
                   flexShrink: 0,
