@@ -10,7 +10,8 @@ import Divider from "@mui/material/Divider";
 import MyButton from "../Button";
 import { colorTokens, typographyTokens } from "../../tokens";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
-import { alpha } from "@mui/material";
+import { alpha } from "../../utils/alpha";
+import { useThemeMode } from "../Theme/ThemeContext";
 
 export interface AppBarProps {
   logo?: React.ReactNode;
@@ -48,6 +49,8 @@ function MyAppBar({
   userEmail,
   action,
 }: AppBarProps) {
+  const { applicationTheme } = useThemeMode();
+  const menuText = applicationTheme ? "text.primary" : colorTokens.common.white;
   const [userMenuAnchorEl, setUserMenuAnchorEl] =
     React.useState<null | HTMLElement>(null);
   const userMenuOpen = Boolean(userMenuAnchorEl);
@@ -158,12 +161,12 @@ function MyAppBar({
                 <MenuItem
                   disabled
                   sx={{
-                    minWidth: 240,
+                    minWidth: "min(240px, 100%)",
                     opacity: 1,
-                    color: colorTokens.common.white,
+                    color: menuText,
                     "&.Mui-disabled": {
                       opacity: 1,
-                      color: colorTokens.common.white,
+                      color: menuText,
                     },
                   }}
                 >
@@ -174,7 +177,8 @@ function MyAppBar({
                       variant="caption"
                       sx={{
                         fontWeight: typographyTokens.fontWeight.bold,
-                        color: colorTokens.common.white,
+                        color: menuText,
+                        overflowWrap: "anywhere",
                       }}
                     >
                       User:
@@ -183,7 +187,8 @@ function MyAppBar({
                       variant="body2"
                       sx={{
                         fontWeight: typographyTokens.fontWeight.bold,
-                        color: colorTokens.common.white,
+                        color: menuText,
+                        overflowWrap: "anywhere",
                       }}
                     >
                       {userEmail || "Unknown email"}
@@ -202,7 +207,7 @@ function MyAppBar({
                 sx={(theme) => ({
                   color:
                     theme.palette.indigo?.[200] || theme.palette.primary.main,
-                  borderColor: alpha(colorTokens.outline.default, 0.55),
+                  borderColor: applicationTheme ? "divider" : alpha(colorTokens.outline.default, 0.55),
 
                   px: 2,
                 })}

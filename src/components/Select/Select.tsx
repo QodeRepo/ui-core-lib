@@ -15,6 +15,8 @@ import type {
   Theme,
 } from "@mui/material";
 import { useId } from "react";
+import { useThemeMode } from "../Theme/ThemeContext";
+import { applicationFieldStates } from "../Theme/applicationFieldStates";
 
 export type OptionType = {
   value: string;
@@ -64,6 +66,7 @@ const MySelect = ({
   sx,
 }: MySelectProps) => {
   const theme = useTheme();
+  const { applicationTheme } = useThemeMode();
   const generatedId = useId();
   const selectId = selectProps?.id ?? generatedId;
   const labelId = `${selectId}-label`;
@@ -117,6 +120,7 @@ const MySelect = ({
         "& .MuiSelect-select": {
           color: value ? selectPalette.text : selectPalette.placeholder,
         },
+        ...(applicationTheme && applicationFieldStates),
         ...sx,
       }}
       {...formControlProps}
@@ -176,7 +180,7 @@ const MySelect = ({
   if (labelPlacement === "outside") {
     return (
       <Box
-        sx={{ display: "flex", flexDirection: "column", gap: 0.75, width: fullWidth ? "100%" : undefined }}
+        sx={{ display: "flex", flexDirection: "column", gap: applicationTheme ? 0.5 : 0.75, width: fullWidth ? "100%" : undefined }}
       >
         <Typography
           id={labelId}

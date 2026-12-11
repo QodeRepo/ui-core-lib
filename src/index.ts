@@ -59,6 +59,8 @@ export {
   useMediaQuery
 } from '@mui/material';
 
+export { FilterBar, TranscriptRow } from "./components/Theme/ApplicationLayout";
+
 // Theme & Styles
 export { MyThemeProvider, ThemeToggle, useThemeMode } from './components/Theme';
 export type { MyThemeProviderProps } from './components/Theme/ThemeProvider';

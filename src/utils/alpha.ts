@@ -6,6 +6,9 @@
  * @returns An rgba() CSS string
  */
 export function alpha(hex: string, opacity: number): string {
+  if (!/^#?(?:[\da-f]{3}|[\da-f]{6})$/i.test(hex)) {
+    return `color-mix(in srgb, ${hex} ${Math.max(0, Math.min(1, opacity)) * 100}%, transparent)`;
+  }
   const clean = hex.replace('#', '');
   const expanded = clean.length === 3
     ? clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2]

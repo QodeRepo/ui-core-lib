@@ -1,0 +1,127 @@
+/* Set the preset on <html> so dialogs, menus and other portals inherit it. */
+:root[data-qaiss-theme] {
+  color-scheme: dark;
+
+  --background: var(--qr-canvas);
+  --foreground: var(--qr-text);
+  --qr-canvas: #121317;
+  --qr-panel: #1a1b20;
+  --qr-raised: #24252c;
+  --qr-input: #292a30;
+  --qr-border: #444550;
+  --qr-text: #eeedf4;
+  --qr-muted: #b7b6c3;
+  --qr-accent: #c0c1ff;
+  --qr-on-accent: #23234a;
+  --qr-good: #80d8a7;
+  --qr-warn: #f4cb83;
+  --qr-danger: #ffaca8;
+  --qr-info: #85d7ee;
+  --qr-high: #ffad77;
+  --qr-on-status: #101619;
+  --qr-series-generation: #7c82ff;
+  --qr-series-analysis: #fb923c;
+  --qr-series-evaluation: #22d3ee;
+  --qr-scrim: black;
+  --qr-good-soft: color-mix(in srgb, var(--qr-good) 12%, var(--qr-panel));
+  --qr-warn-soft: color-mix(in srgb, var(--qr-warn) 12%, var(--qr-panel));
+  --qr-danger-soft: color-mix(in srgb, var(--qr-danger) 12%, var(--qr-panel));
+  --qr-overlay: rgb(0 0 0 / 68%);
+  --qr-tint: color-mix(in srgb, var(--qr-accent) 13%, var(--qr-panel));
+  --qr-hover: color-mix(in srgb, var(--qr-text) 6%, var(--qr-panel));
+  --qr-font: var(--font-inter, system-ui), sans-serif;
+  --qr-mono: var(--font-jetbrains-mono, ui-monospace), monospace;
+  --qr-radius-xs: 0.125rem;
+  --qr-radius-sm: 0.25rem;
+  --qr-radius: 0.5rem;
+  --qr-radius-lg: 0.75rem;
+  --qr-radius-xl: 1rem;
+  --qr-radius-2xl: 1.25rem;
+  --qr-radius-3xl: 1.5rem;
+  --qr-type-caption: 0.75rem;
+  --qr-type-heading: 1.5rem;
+  --qr-input-secondary: var(--qr-raised);
+  --qr-focus: var(--qr-accent);
+  --qr-disabled-text: var(--qr-muted);
+  --qr-disabled-bg: var(--qr-panel);
+  --qr-danger-hover: color-mix(in srgb, var(--qr-danger) 90%, white);
+  --qr-primary-hover: color-mix(in srgb, var(--qr-accent) 90%, white);
+  --qr-gutter: clamp(1rem, 2.6vw, 2.5rem);
+  --qr-unit: 0.5rem;
+  --qr-type-sm: 0.875rem;
+  --qr-type-body: 1rem;
+  --qr-shadow-card: 0 2px 8px rgb(0 0 0 / 14%);
+  --qr-shadow-popover: 0 12px 36px rgb(0 0 0 / 32%);
+  --spacing: calc(var(--qr-unit) / 2);
+  --font-sans: var(--qr-font);
+  --font-mono: var(--qr-mono);
+  --radius-md: var(--qr-radius-sm);
+  --radius-lg: var(--qr-radius);
+  --radius-xl: var(--qr-radius-lg);
+  --qr-gap: 1rem;
+  --qr-control-height: 2.75rem;
+  --qr-page-width: 100rem;
+  --qr-cell-block: 0.75rem;
+  --qr-cell-inline: 1rem;
+  --qr-title-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.875rem);
+}
+
+[data-qaiss-theme] body {
+  background-color: var(--qr-canvas);
+  color: var(--qr-text);
+  font-family: var(--qr-font);
+}
+
+[data-qaiss-theme] :focus-visible {
+  outline: 2px solid var(--qr-accent);
+  outline-offset: 2px;
+}
+
+.qr-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--qr-page-width);
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--qr-gutter);
+}
+
+.qr-page-title {
+  display: flex;
+  align-items: center;
+  gap: var(--qr-unit);
+  margin: 0 0 var(--qr-gap);
+  color: var(--qr-text);
+  font: 600 var(--qr-title-size)/1.25 var(--qr-font);
+  overflow-wrap: anywhere;
+}
+
+.qr-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--qr-gap);
+  margin-bottom: var(--qr-gap);
+}
+
+.qr-filter-bar:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+
+/* Labels occupy their own line even for long user-defined target names. */
+.qr-transcript-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin-block: var(--qr-gap);
+}
+
+.qr-transcript-row > * {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.qr-transcript-row > :last-child { white-space: pre-wrap; }
+
+@media (width < 40rem) {
+  .qr-filter-bar { grid-template-columns: minmax(0, 1fr); }
+}

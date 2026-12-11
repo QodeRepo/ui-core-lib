@@ -4,6 +4,28 @@ A reusable component library built with **React**, **TypeScript**, **MUI (Materi
 
 ---
 
+## Application themes
+
+Set `data-qaiss-theme` on the document element and enable
+`<MyThemeProvider defaultMode="dark" applicationTheme>`. Import exactly one
+stylesheet at the app root. The two dark presets are `@qoderepo/my-design-system/modern.css`
+and `@qoderepo/my-design-system/application.css` (Classic).
+
+`src/components/Theme/application.css` owns the shared roles, typography,
+spacing, radii, elevation and responsive layout rules. `modern.css` overrides
+the preset values. Changes propagate through the application tokens, MUI
+provider, CSS consumers and portal content. `FilterBar` arranges labeled
+controls and `TranscriptRow` gives arbitrary speaker names and messages their
+own lines. Apply `qr-page` once at the page shell.
+
+Use the existing 8 px MUI spacing base for page composition, with half steps
+for a 4 px rhythm. Use body, caption, label and heading variants. Select a
+control size or density at the call site and keep reusable internal spacing,
+radii, foregrounds, and interaction states in the primitive. For a primary
+action use `<Button variant="contained" color="primary" label="Continue" />`.
+Both Input and Select accept primary and secondary color variants. Form labels,
+focus, error and disabled states follow the active preset.
+
 ## 📦 Tech Stack
 
 | Tool | Purpose |
@@ -23,7 +45,7 @@ A reusable component library built with **React**, **TypeScript**, **MUI (Materi
 
 Make sure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (v18 or above recommended)
+- [Node.js](https://nodejs.org/) (20.19+ on Node 20, or 22.12+)
 - npm (comes bundled with Node.js)
 
 ### Installation
@@ -85,16 +107,30 @@ npm run preview
 
 ---
 
-## 🧪 Linting
+## Checks before a package release
 
 ```bash
+npm ci
 npm run lint
+npm run stylelint
+npm run build
+npm run build-storybook
+npx playwright install chromium --only-shell
+npx vitest run --project storybook
+npm audit
+npm audit --omit=dev
+npm pack
 ```
 
----
+Install the resulting archive in a clean consumer. Verify that the public
+components typecheck and that each preset CSS import builds. Exercise the
+shared controls in both presets at 375, 768 and 1440 CSS px, including a
+portaled menu or dialog. Check the published version the same way before
+updating a consuming application.
 
-
-
+The scoped `glob` override in the development toolchain supplies a patched
+glob matcher for Storybook's React docgen plugin. Recheck both audits and
+the Storybook suite when updating or removing it.
 
 ## 📖 Available Components
 
